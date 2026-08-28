@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Disruptive English Teaching | Course Forum</title>
+  <style>
+    :root{
+      --bg:#08111f;
+      --panel:#0f1b2d;
+      --panel-2:#13233a;
+      --card:#ffffff;
+      --ink:#132036;
+      --muted:#65738a;
+      --line:#dbe3ef;
+      --accent:#7c5cff;
+      --accent-2:#16c3b0;
+      --accent-3:#ffb14a;
+      --danger:#dc4c64;
+      --success:#17936e;
+      --shadow:0 22px 55px rgba(5,17,35,.16);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 5% 0%, rgba(124,92,255,.20), transparent 27rem),
+        radial-gradient(circle at 95% 10%, rgba(22,195,176,.16), transparent 27rem),
+        #eef3f8;
+      color:var(--ink);
+      min-height:100vh;
+    }
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{
+      outline:3px solid rgba(124,92,255,.28);
+      outline-offset:2px;
+    }
+    .hidden{display:none!important}
+    .app-shell{min-height:100vh}
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      background:rgba(8,17,31,.96);
+      backdrop-filter:blur(16px);
+      color:#fff;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner{
+      max-width:1240px; margin:auto; padding:14px 22px;
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:0}
+    .brand-mark{
+      width:42px; height:42px; border-radius:14px;
+      display:grid; place-items:center;
+      font-weight:900; letter-spacing:-.03em;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 10px 24px rgba(124,92,255,.24);
+    }
+    .brand h1{font-size:15px; margin:0; letter-spacing:.01em}
+    .brand p{margin:2px 0 0; font-size:12px; color:#aebed4}
+    .top-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .identity-chip{
+      display:flex; align-items:center; gap:8px;
+      padding:8px 11px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.13);
+      color:#dfe8f6; font-size:13px;
+    }
+    .identity-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
+    .btn{
+      border:0; border-radius:12px; padding:10px 14px;
+      font-weight:800; transition:.18s ease;
+      display:inline-flex; gap:8px; align-items:center; justify-content:center;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#5d46d8);color:#fff;box-shadow:0 10px 24px rgba(124,92,255,.22)}
+    .btn-secondary{background:#e9eef6;color:#263650}
+    .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.10)}
+    .btn-danger{background:#fff0f3;color:#a42d42}
+    .btn-sm{padding:8px 10px;border-radius:10px;font-size:13px}
+    main{max-width:1240px;margin:0 auto;padding:28px 22px 60px}
+    .hero{
+      background:
+        linear-gradient(135deg,rgba(124,92,255,.96),rgba(52,58,145,.94)),
+        var(--panel);
+      border-radius:30px; color:white; padding:30px;
+      box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .hero:after{
+      content:""; position:absolute; width:250px; height:250px; border-radius:50%;
+      right:-70px; bottom:-100px; background:rgba(22,195,176,.23);
+    }
+    .eyebrow{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:#d8d2ff}
+    .hero h2{font-size:clamp(28px,4vw,48px);line-height:1.03;margin:9px 0 10px;max-width:850px;letter-spacing:-.045em}
+    .hero p{max-width:760px;color:#e5e7ff;line-height:1.6;margin:0}
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;position:relative;z-index:1}
+    .stat{
+      background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.11);
+      border-radius:16px;padding:14px;
+    }
+    .stat strong{display:block;font-size:23px}
+    .stat span{font-size:12px;color:#dfe4ff}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;margin-top:22px;align-items:start}
+    .section-card,.side-card{
+      background:rgba(255,255,255,.94); border:1px solid rgba(211,222,236,.9);
+      border-radius:var(--radius); box-shadow:0 12px 34px rgba(32,52,77,.08);
+    }
+    .section-card{padding:20px}
+    .side-card{padding:18px; position:sticky; top:90px}
+    .section-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:14px}
+    .section-head h3,.side-card h3{margin:0;font-size:18px;letter-spacing:-.02em}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .prompt-list{display:flex;flex-direction:column;gap:14px}
+    .prompt-card{
+      border:1px solid var(--line); border-radius:18px; overflow:hidden;
+      background:#fff;
+    }
+    .prompt-header{padding:18px;display:flex;gap:14px;align-items:flex-start}
+    .prompt-icon{
+      width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+      background:#f0edff;color:#513bd3;font-size:20px;flex:0 0 auto;
+    }
+    .prompt-main{min-width:0;flex:1}
+    .prompt-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
+    .tag{
+      font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
+      padding:5px 8px;border-radius:999px;background:#edf7f5;color:#18796b;
+    }
+    .timestamp{font-size:12px;color:var(--muted)}
+    .prompt-title{font-size:18px;line-height:1.35;margin:0 0 7px}
+    .prompt-text{font-size:14px;line-height:1.58;color:#43516a;white-space:pre-wrap;margin:0}
+    .prompt-actions{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+    .count-pill{font-size:12px;color:#61718b;background:#f4f7fb;padding:7px 9px;border-radius:999px}
+    .thread{border-top:1px solid var(--line);background:#fafcff;padding:14px 18px 18px}
+    .composer{
+      display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;
+      background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;
+      margin-bottom:13px;
+    }
+    .composer textarea,.reply-box textarea{
+      resize:vertical;min-height:54px;max-height:180px;border:0;outline:0;color:var(--ink);
+      width:100%;padding:4px 6px;background:transparent;line-height:1.5;
+    }
+    .post-list{display:flex;flex-direction:column;gap:10px}
+    .post{
+      background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;
+    }
+    .post-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .author{display:flex;align-items:center;gap:9px;font-weight:850;font-size:14px}
+    .avatar{
+      width:31px;height:31px;border-radius:10px;display:grid;place-items:center;color:#fff;
+      font-size:11px;font-weight:900;background:linear-gradient(135deg,#4d66dc,#8d66ee)
+    }
+    .post-body{margin:9px 0 0 40px;color:#394861;line-height:1.56;font-size:14px;white-space:pre-wrap}
+    .post-footer{margin:10px 0 0 40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .text-btn{border:0;background:transparent;color:#5a4ed1;font-weight:800;padding:4px 0;font-size:12px}
+    .replies{margin:11px 0 0 40px;padding-left:12px;border-left:2px solid #e6e9f3;display:flex;flex-direction:column;gap:8px}
+    .reply{
+      background:#f9fbfe;border:1px solid #e4eaf2;border-radius:12px;padding:10px 11px;
+    }
+    .reply .post-body{margin:7px 0 0 36px}
+    .reply-box{margin-top:8px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:8px}
+    .reply-actions{display:flex;justify-content:flex-end;gap:6px}
+    .side-block{padding:14px 0;border-bottom:1px solid var(--line)}
+    .side-block:last-child{border-bottom:0;padding-bottom:0}
+    .mini-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#8a96a8;margin-bottom:8px}
+    .side-card p{font-size:13px;line-height:1.55;color:#5e6d84;margin:0}
+    .leaderboard{display:flex;flex-direction:column;gap:8px}
+    .leader{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-size:13px;padding:8px 0;
+    }
+    .leader-name{display:flex;align-items:center;gap:8px;min-width:0}
+    .leader-name span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .leader-score{font-weight:900;color:#4d42c6}
+    .empty{padding:22px;text-align:center;color:#79879c;background:#f8fafc;border:1px dashed #cfd8e5;border-radius:14px}
+    .modal-backdrop{
+      position:fixed;inset:0;background:rgba(5,12,24,.66);display:grid;place-items:center;
+      padding:20px;z-index:50;
+    }
+    .modal{
+      width:min(560px,100%);background:#fff;border-radius:24px;box-shadow:0 28px 90px rgba(0,0,0,.3);overflow:hidden
+    }
+    .modal-head{padding:21px 22px 14px}
+    .modal-head h3{margin:0;font-size:22px}
+    .modal-head p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+    .modal-body{padding:0 22px 22px}
+    .field{margin-top:14px}
+    .field label{display:block;font-size:12px;font-weight:900;margin-bottom:7px;color:#3d4c64}
+    .field input,.field textarea{
+      width:100%;border:1px solid #d6dfeb;border-radius:12px;padding:11px 12px;background:#fbfcfe;color:var(--ink)
+    }
+    .field textarea{min-height:110px;resize:vertical}
+    .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+    .signin-card{
+      width:min(520px,100%);padding:30px;background:#fff;border-radius:28px;box-shadow:0 28px 90px rgba(0,0,0,.28)
+    }
+    .signin-logo{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:950;margin-bottom:18px}
+    .signin-card h2{font-size:29px;margin:0 0 8px;letter-spacing:-.035em}
+    .signin-card p{color:var(--muted);line-height:1.55;margin:0}
+    .signin-actions{display:flex;gap:9px;margin-top:18px}
+    .signin-actions .btn{flex:1}
+    .notice{
+      margin-top:14px;border-radius:12px;padding:10px 12px;background:#fff7e8;color:#7d5b1e;font-size:12px;line-height:1.5
+    }
+    .toast{
+      position:fixed;right:22px;bottom:22px;z-index:80;background:#142033;color:#fff;
+      padding:12px 15px;border-radius:13px;box-shadow:0 18px 45px rgba(10,24,46,.28);
+      font-size:13px;max-width:360px
+    }
+    .admin-banner{
+      margin-top:14px;background:#ecfbf6;border:1px solid #bfeada;color:#176b57;
+      border-radius:14px;padding:10px 12px;font-size:12px;font-weight:750
+    }
+    .admin-tools{display:flex;flex-direction:column;gap:8px}
+    .muted-note{font-size:11px!important;color:#8a96a8!important;margin-top:8px!important}
+    .danger-link{color:#b73750}
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr}.side-card{position:static}.stats-row{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+      main{padding:18px 12px 44px}.topbar-inner{padding:11px 12px}.brand p{display:none}
+      .hero{padding:22px;border-radius:22px}.hero h2{font-size:31px}.stats-row{grid-template-columns:1fr 1fr}
+      .section-card{padding:14px}.prompt-header{padding:14px}.thread{padding:12px}.composer{grid-template-columns:1fr}
+      .composer .btn{width:100%}.post-body,.post-footer,.replies{margin-left:0}.replies{padding-left:9px}
+      .identity-chip{display:none}.btn-label{display:none}.top-actions .btn{padding:9px 10px}
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">DE</div>
+        <div>
+          <h1>Disruptive English Teaching</h1>
+          <p>Course Discussion Forum</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="identityChip" class="identity-chip hidden">
+          <span class="identity-dot"></span><span id="identityName"></span>
+        </div>
+        <button id="adminBtn" class="btn btn-ghost btn-sm" type="button">🔐 <span class="btn-label">Admin</span></button>
+        <button id="signOutBtn" class="btn btn-ghost btn-sm hidden" type="button">↪ <span class="btn-label">Sign out</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Think • Challenge • Reimagine</div>
+      <h2>Disrupt teaching. Discuss ideas. Build better English classrooms.</h2>
+      <p>Respond to course provocations, challenge assumptions respectfully, and engage with your classmates' perspectives through thoughtful replies.</p>
+      <div class="stats-row">
+        <div class="stat"><strong id="statPrompts">0</strong><span>Forum prompts</span></div>
+        <div class="stat"><strong id="statStudents">0</strong><span>Participants</span></div>
+        <div class="stat"><strong id="statPosts">0</strong><span>Opinions</span></div>
+        <div class="stat"><strong id="statReplies">0</strong><span>Peer replies</span></div>
+      </div>
+      <div id="adminBanner" class="admin-banner hidden">Admin mode is active. You can add prompts and download the participation report.</div>
+    </section>
+
+    <div class="layout">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h3>Discussion board</h3>
+            <p>Choose a prompt and add your perspective.</p>
+          </div>
+          <button id="newPromptBtn" class="btn btn-primary btn-sm hidden" type="button">＋ New prompt</button>
+        </div>
+        <div id="promptList" class="prompt-list"></div>
+      </section>
+
+      <aside class="side-card">
+        <h3>Course participation</h3>
+
+        <div class="side-block">
+          <div class="mini-label">Discussion guidance</div>
+          <p>Make a clear claim, connect it to course ideas or experience, and reply to classmates by extending, questioning, or respectfully challenging their thinking.</p>
+        </div>
+
+        <div class="side-block">
+          <div class="mini-label">Most active</div>
+          <div id="leaderboard" class="leaderboard"></div>
+        </div>
+
+        <div id="adminTools" class="side-block hidden">
+          <div class="mini-label">Admin tools</div>
+          <div class="admin-tools">
+            <button id="downloadReportBtn" class="btn btn-secondary btn-sm" type="button">⬇ Download participation CSV</button>
+            <button id="exportBackupBtn" class="btn btn-secondary btn-sm" type="button">⤓ Export forum backup</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer">⤒ Import forum backup
+              <input id="importBackupInput" type="file" accept=".json,application/json" hidden>
+            </label>
+            <button id="resetForumBtn" class="btn btn-danger btn-sm" type="button">Reset forum data</button>
+          </div>
+          <p class="muted-note">Reports include each student's opinions, replies, total contributions, prompts engaged, and last activity.</p>
+        </div>
+
+        <div class="side-block">
+          <div class="mini-label">Storage note</div>
+          <p>This standalone HTML version stores forum data in this browser. A shared live class forum requires a database/backend.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div id="signInModal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+  <div class="signin-card">
+    <div class="signin-logo">DET</div>
+    <h2>Join the discussion</h2>
+    <p>Enter your complete name so your participation can be credited correctly.</p>
+    <div class="field">
+      <label for="studentNameInput">Complete name</label>
+      <input id="studentNameInput" type="text" placeholder="e.g., Andrea López Martínez" autocomplete="name" maxlength="80">
+    </div>
+    <div class="signin-actions">
+      <button id="studentSignInBtn" class="btn btn-primary" type="button">Enter forum</button>
+    </div>
+    <div class="notice">Use at least two name words. Your contributions are saved in this browser.</div>
+  </div>
+</div>
+
+<div id="adminModal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Admin access</h3>
+      <p>Enter the course administrator password.</p>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="adminPasswordInput">Admin password</label>
+        <input id="adminPasswordInput" type="password" placeholder="Password">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close="adminModal" type="button">Cancel</button>
+        <button id="adminLoginBtn" class="btn btn-primary" type="button">Unlock admin</button>
+      </div>
+      <div class="notice">Static HTML cannot securely hide a password from someone who inspects the source code. Use a server-side login for production deployment.</div>
+    </div>
+  </div>
+</div>
+
+<div id="promptModal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Add a discussion prompt</h3>
+      <p>Create a statement or question for students to debate.</p>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="promptTitleInput">Prompt title</label>
+        <input id="promptTitleInput" type="text" maxlength="120" placeholder="e.g., Is AI a threat to communicative language teaching?">
+      </div>
+      <div class="field">
+        <label for="promptTextInput">Statement or question</label>
+        <textarea id="promptTextInput" maxlength="1000" placeholder="Add context, a provocative statement, or a discussion question..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close="promptModal" type="button">Cancel</button>
+        <button id="savePromptBtn" class="btn btn-primary" type="button">Publish prompt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // IMPORTANT: Change this value before distributing the file.
+  // In a static HTML file, this password is not secure against source inspection.
+  const ADMIN_PASSWORD = "DET-Admin-2026";
+  const STORE_KEY = "det_forum_data_v1";
+  const SESSION_KEY = "det_forum_session_v1";
+
+  const $ = (id) => document.getElementById(id);
+
+  const defaults = {
+    prompts: [
+      {
+        id: crypto.randomUUID(),
+        title: "Should English teachers deliberately disrupt traditional classroom roles?",
+        text: "Consider the teacher as authority, knowledge-holder, evaluator, and classroom manager. Which roles should be challenged, and which remain necessary for meaningful learning?",
+        createdAt: new Date().toISOString(),
+        posts: []
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "When does educational technology become genuinely disruptive?",
+        text: "A new tool is not automatically a new pedagogy. What must change in learner agency, interaction, assessment, or classroom power for technology to transform English teaching?",
+        createdAt: new Date(Date.now() - 86400000).toISOString(),
+        posts: []
+      }
+    ],
+    knownStudents: {}
+  };
+
+  let data = loadData();
+  let session = loadSession();
+  let expandedPrompts = new Set();
+
+  function loadData(){
+    try{
+      const raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return structuredClone(defaults);
+      const parsed = JSON.parse(raw);
+      if(!parsed.prompts || !parsed.knownStudents) throw new Error("Invalid forum data");
+      return parsed;
+    }catch{
+      return structuredClone(defaults);
+    }
+  }
+
+  function saveData(){
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  }
+
+  function loadSession(){
+    try{
+      return JSON.parse(sessionStorage.getItem(SESSION_KEY)) || {name:"", isAdmin:false};
+    }catch{
+      return {name:"", isAdmin:false};
+    }
+  }
+
+  function saveSession(){
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  }
+
+  function esc(value){
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"
+    }[ch]));
+  }
+
+  function initials(name){
+    return name.trim().split(/\s+/).slice(0,2).map(x => x[0]?.toUpperCase() || "").join("");
+  }
+
+  function formatDate(iso){
+    const d = new Date(iso);
+    return new Intl.DateTimeFormat(undefined,{
+      dateStyle:"medium", timeStyle:"short"
+    }).format(d);
+  }
+
+  function toast(message){
+    const el = $("toast");
+    el.textContent = message;
+    el.classList.remove("hidden");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+
+  function validFullName(name){
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    return parts.length >= 2 && parts.every(p => /[A-Za-zÀ-ÖØ-öø-ÿĀ-ž'’-]/.test(p));
+  }
+
+  function registerStudent(name){
+    if(!data.knownStudents[name]){
+      data.knownStudents[name] = {
+        joinedAt:new Date().toISOString(),
+        lastActivity:new Date().toISOString()
+      };
+    } else {
+      data.knownStudents[name].lastActivity = new Date().toISOString();
+    }
+    saveData();
+  }
+
+  function requireStudent(){
+    if(session.name) return true;
+    $("signInModal").classList.remove("hidden");
+    $("studentNameInput").focus();
+    return false;
+  }
+
+  function allContributions(){
+    const out = [];
+    data.prompts.forEach(prompt => {
+      prompt.posts.forEach(post => {
+        out.push({type:"Opinion", author:post.author, at:post.createdAt, promptId:prompt.id, promptTitle:prompt.title});
+        (post.replies || []).forEach(reply => {
+          out.push({type:"Reply", author:reply.author, at:reply.createdAt, promptId:prompt.id, promptTitle:prompt.title});
+        });
+      });
+    });
+    return out;
+  }
+
+  function participationRows(){
+    const contributions = allContributions();
+    const names = new Set([...Object.keys(data.knownStudents), ...contributions.map(c => c.author)]);
+    return [...names].sort((a,b)=>a.localeCompare(b)).map(name => {
+      const mine = contributions.filter(c => c.author === name);
+      const opinions = mine.filter(c => c.type === "Opinion").length;
+      const replies = mine.filter(c => c.type === "Reply").length;
+      const engaged = new Set(mine.map(c => c.promptId)).size;
+      const last = mine.map(c => c.at).sort().at(-1) || data.knownStudents[name]?.lastActivity || "";
+      return {name, opinions, replies, total:opinions+replies, promptsEngaged:engaged, lastActivity:last};
+    });
+  }
+
+  function updateStats(){
+    const rows = participationRows();
+    const posts = data.prompts.reduce((sum,p)=>sum+p.posts.length,0);
+    const replies = data.prompts.reduce((sum,p)=>sum+p.posts.reduce((s,post)=>s+(post.replies||[]).length,0),0);
+    $("statPrompts").textContent = data.prompts.length;
+    $("statStudents").textContent = rows.length;
+    $("statPosts").textContent = posts;
+    $("statReplies").textContent = replies;
+
+    const leaders = rows.sort((a,b)=>b.total-a.total || a.name.localeCompare(b.name)).slice(0,6);
+    $("leaderboard").innerHTML = leaders.length ? leaders.map((r,i)=>`
+      <div class="leader">
+        <div class="leader-name">
+          <div class="avatar">${esc(initials(r.name))}</div>
+          <span>${esc(r.name)}</span>
+        </div>
+        <div class="leader-score">${r.total}</div>
+      </div>`).join("") : `<div class="empty">No participation yet.</div>`;
+  }
+
+  function render(){
+    const signedIn = !!session.name;
+    $("identityChip").classList.toggle("hidden", !signedIn);
+    $("signOutBtn").classList.toggle("hidden", !signedIn && !session.isAdmin);
+    $("identityName").textContent = session.isAdmin ? `Admin · ${session.name || "Course Admin"}` : session.name;
+    $("newPromptBtn").classList.toggle("hidden", !session.isAdmin);
+    $("adminTools").classList.toggle("hidden", !session.isAdmin);
+    $("adminBanner").classList.toggle("hidden", !session.isAdmin);
+    $("adminBtn").textContent = session.isAdmin ? "🔓 Admin active" : "🔐 Admin";
+
+    $("promptList").innerHTML = data.prompts.length ? data.prompts
+      .slice()
+      .sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))
+      .map(renderPrompt).join("") : `<div class="empty">No prompts yet. The admin can publish the first discussion question.</div>`;
+
+    updateStats();
+    bindDynamic();
+  }
+
+  function renderPrompt(prompt){
+    const expanded = expandedPrompts.has(prompt.id);
+    const replyCount = prompt.posts.reduce((s,p)=>s+(p.replies||[]).length,0);
+    return `
+      <article class="prompt-card" data-prompt="${esc(prompt.id)}">
+        <div class="prompt-header">
+          <div class="prompt-icon">✦</div>
+          <div class="prompt-main">
+            <div class="prompt-meta">
+              <span class="tag">Course prompt</span>
+              <span class="timestamp">${esc(formatDate(prompt.createdAt))}</span>
+            </div>
+            <h4 class="prompt-title">${esc(prompt.title)}</h4>
+            <p class="prompt-text">${esc(prompt.text)}</p>
+            <div class="prompt-actions">
+              <button class="btn btn-secondary btn-sm toggle-thread" data-id="${esc(prompt.id)}" type="button">
+                ${expanded ? "Hide discussion" : "Open discussion"}
+              </button>
+              <span class="count-pill">${prompt.posts.length} opinion${prompt.posts.length===1?"":"s"}</span>
+              <span class="count-pill">${replyCount} repl${replyCount===1?"y":"ies"}</span>
+              ${session.isAdmin ? `<button class="text-btn danger-link delete-prompt" data-id="${esc(prompt.id)}" type="button">Delete prompt</button>` : ""}
+            </div>
+          </div>
+        </div>
+        ${expanded ? renderThread(prompt) : ""}
+      </article>`;
+  }
+
+  function renderThread(prompt){
+    return `
+      <div class="thread">
+        <div class="composer">
+          <textarea class="opinion-input" data-id="${esc(prompt.id)}" placeholder="${session.name ? "Write your opinion..." : "Sign in to add your opinion..."}" maxlength="1400"></textarea>
+          <button class="btn btn-primary post-opinion" data-id="${esc(prompt.id)}" type="button">Post opinion</button>
+        </div>
+        <div class="post-list">
+          ${prompt.posts.length ? prompt.posts.map(post => renderPost(prompt.id,post)).join("") : `<div class="empty">Be the first to respond to this prompt.</div>`}
+        </div>
+      </div>`;
+  }
+
+  function renderPost(promptId, post){
+    return `
+      <div class="post">
+        <div class="post-top">
+          <div class="author"><div class="avatar">${esc(initials(post.author))}</div>${esc(post.author)}</div>
+          <span class="timestamp">${esc(formatDate(post.createdAt))}</span>
+        </div>
+        <div class="post-body">${esc(post.text)}</div>
+        <div class="post-footer">
+          <button class="text-btn show-reply" data-prompt="${esc(promptId)}" data-post="${esc(post.id)}" type="button">Reply</button>
+          <span class="timestamp">${(post.replies||[]).length} repl${(post.replies||[]).length===1?"y":"ies"}</span>
+          ${session.isAdmin ? `<button class="text-btn danger-link delete-post" data-prompt="${esc(promptId)}" data-post="${esc(post.id)}" type="button">Delete</button>` : ""}
+        </div>
+        <div class="replies">
+          ${(post.replies||[]).map(reply => `
+            <div class="reply">
+              <div class="post-top">
+                <div class="author"><div class="avatar">${esc(initials(reply.author))}</div>${esc(reply.author)}</div>
+                <span class="timestamp">${esc(formatDate(reply.createdAt))}</span>
+              </div>
+              <div class="post-body">${esc(reply.text)}</div>
+              ${session.isAdmin ? `<div class="post-footer"><button class="text-btn danger-link delete-reply" data-prompt="${esc(promptId)}" data-post="${esc(post.id)}" data-reply="${esc(reply.id)}" type="button">Delete reply</button></div>` : ""}
+            </div>`).join("")}
+          <div class="reply-box hidden" id="reply-${esc(post.id)}">
+            <textarea maxlength="1000" placeholder="Write a respectful reply..."></textarea>
+            <div class="reply-actions">
+              <button class="btn btn-secondary btn-sm cancel-reply" data-post="${esc(post.id)}" type="button">Cancel</button>
+              <button class="btn btn-primary btn-sm submit-reply" data-prompt="${esc(promptId)}" data-post="${esc(post.id)}" type="button">Post reply</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function bindDynamic(){
+    document.querySelectorAll(".toggle-thread").forEach(btn => btn.onclick = () => {
+      const id = btn.dataset.id;
+      expandedPrompts.has(id) ? expandedPrompts.delete(id) : expandedPrompts.add(id);
+      render();
+    });
+
+    document.querySelectorAll(".post-opinion").forEach(btn => btn.onclick = () => {
+      if(!requireStudent()) return;
+      const id = btn.dataset.id;
+      const prompt = data.prompts.find(p=>p.id===id);
+      const input = document.querySelector(`.opinion-input[data-id="${CSS.escape(id)}"]`);
+      const text = input.value.trim();
+      if(text.length < 8){ toast("Please write a fuller opinion before posting."); return; }
+      prompt.posts.push({
+        id:crypto.randomUUID(), author:session.name, text,
+        createdAt:new Date().toISOString(), replies:[]
+      });
+      registerStudent(session.name);
+      saveData(); render(); toast("Opinion posted.");
+    });
+
+    document.querySelectorAll(".show-reply").forEach(btn => btn.onclick = () => {
+      if(!requireStudent()) return;
+      const box = document.getElementById(`reply-${btn.dataset.post}`);
+      box.classList.remove("hidden");
+      box.querySelector("textarea").focus();
+    });
+
+    document.querySelectorAll(".cancel-reply").forEach(btn => btn.onclick = () => {
+      document.getElementById(`reply-${btn.dataset.post}`).classList.add("hidden");
+    });
+
+    document.querySelectorAll(".submit-reply").forEach(btn => btn.onclick = () => {
+      if(!requireStudent()) return;
+      const prompt = data.prompts.find(p=>p.id===btn.dataset.prompt);
+      const post = prompt.posts.find(p=>p.id===btn.dataset.post);
+      const box = document.getElementById(`reply-${btn.dataset.post}`);
+      const text = box.querySelector("textarea").value.trim();
+      if(text.length < 5){ toast("Please add a little more to your reply."); return; }
+      post.replies = post.replies || [];
+      post.replies.push({
+        id:crypto.randomUUID(), author:session.name, text, createdAt:new Date().toISOString()
+      });
+      registerStudent(session.name);
+      saveData(); render(); toast("Reply posted.");
+    });
+
+    document.querySelectorAll(".delete-prompt").forEach(btn => btn.onclick = () => {
+      if(!session.isAdmin) return;
+      if(!confirm("Delete this prompt and all of its discussion?")) return;
+      data.prompts = data.prompts.filter(p=>p.id!==btn.dataset.id);
+      saveData(); render(); toast("Prompt deleted.");
+    });
+
+    document.querySelectorAll(".delete-post").forEach(btn => btn.onclick = () => {
+      if(!session.isAdmin) return;
+      const prompt = data.prompts.find(p=>p.id===btn.dataset.prompt);
+      prompt.posts = prompt.posts.filter(p=>p.id!==btn.dataset.post);
+      saveData(); render(); toast("Opinion deleted.");
+    });
+
+    document.querySelectorAll(".delete-reply").forEach(btn => btn.onclick = () => {
+      if(!session.isAdmin) return;
+      const prompt = data.prompts.find(p=>p.id===btn.dataset.prompt);
+      const post = prompt.posts.find(p=>p.id===btn.dataset.post);
+      post.replies = (post.replies||[]).filter(r=>r.id!==btn.dataset.reply);
+      saveData(); render(); toast("Reply deleted.");
+    });
+  }
+
+  function download(filename, content, type){
+    const blob = new Blob([content], {type});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),500);
+  }
+
+  function csvCell(v){
+    return `"${String(v ?? "").replace(/"/g,'""')}"`;
+  }
+
+  $("studentSignInBtn").onclick = () => {
+    const name = $("studentNameInput").value.trim().replace(/\s+/g," ");
+    if(!validFullName(name)){ toast("Please enter your complete name using at least two words."); return; }
+    session.name = name; session.isAdmin = false; saveSession(); registerStudent(name);
+    $("signInModal").classList.add("hidden"); render(); toast(`Welcome, ${name}.`);
+  };
+
+  $("studentNameInput").addEventListener("keydown", e => {
+    if(e.key === "Enter") $("studentSignInBtn").click();
+  });
+
+  $("adminBtn").onclick = () => {
+    if(session.isAdmin){
+      toast("Admin mode is already active.");
+      return;
+    }
+    $("adminPasswordInput").value = "";
+    $("adminModal").classList.remove("hidden");
+    $("adminPasswordInput").focus();
+  };
+
+  $("adminLoginBtn").onclick = () => {
+    if($("adminPasswordInput").value !== ADMIN_PASSWORD){
+      toast("Incorrect admin password.");
+      return;
+    }
+    session.isAdmin = true;
+    if(!session.name) session.name = "Course Admin";
+    saveSession();
+    $("adminModal").classList.add("hidden");
+    render(); toast("Admin mode unlocked.");
+  };
+
+  $("adminPasswordInput").addEventListener("keydown", e => {
+    if(e.key === "Enter") $("adminLoginBtn").click();
+  });
+
+  $("signOutBtn").onclick = () => {
+    session = {name:"",isAdmin:false}; saveSession(); render();
+    $("studentNameInput").value = "";
+    $("signInModal").classList.remove("hidden");
+  };
+
+  $("newPromptBtn").onclick = () => {
+    if(!session.isAdmin) return;
+    $("promptTitleInput").value = "";
+    $("promptTextInput").value = "";
+    $("promptModal").classList.remove("hidden");
+    $("promptTitleInput").focus();
+  };
+
+  $("savePromptBtn").onclick = () => {
+    const title = $("promptTitleInput").value.trim();
+    const text = $("promptTextInput").value.trim();
+    if(title.length < 6 || text.length < 10){
+      toast("Please provide a clear title and fuller prompt.");
+      return;
+    }
+    const p = {id:crypto.randomUUID(),title,text,createdAt:new Date().toISOString(),posts:[]};
+    data.prompts.push(p); expandedPrompts.add(p.id); saveData();
+    $("promptModal").classList.add("hidden"); render(); toast("New forum prompt published.");
+  };
+
+  document.querySelectorAll("[data-close]").forEach(btn => btn.onclick = () => {
+    document.getElementById(btn.dataset.close).classList.add("hidden");
+  });
+
+  $("downloadReportBtn").onclick = () => {
+    if(!session.isAdmin) return;
+    const rows = participationRows();
+    const header = ["Student Name","Opinions","Replies","Total Contributions","Prompts Engaged","Last Activity"];
+    const lines = [header.map(csvCell).join(",")];
+    rows.forEach(r => lines.push([
+      r.name,r.opinions,r.replies,r.total,r.promptsEngaged,r.lastActivity ? formatDate(r.lastActivity) : ""
+    ].map(csvCell).join(",")));
+    download(`DET_participation_${new Date().toISOString().slice(0,10)}.csv`, "\ufeff"+lines.join("\n"), "text/csv;charset=utf-8");
+    toast("Participation report downloaded.");
+  };
+
+  $("exportBackupBtn").onclick = () => {
+    if(!session.isAdmin) return;
+    download(`DET_forum_backup_${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(data,null,2), "application/json");
+  };
+
+  $("importBackupInput").onchange = async (event) => {
+    if(!session.isAdmin) return;
+    const file = event.target.files?.[0];
+    if(!file) return;
+    try{
+      const imported = JSON.parse(await file.text());
+      if(!Array.isArray(imported.prompts) || typeof imported.knownStudents !== "object") throw new Error();
+      data = imported; saveData(); render(); toast("Forum backup imported.");
+    }catch{
+      toast("That backup file is not valid.");
+    }finally{
+      event.target.value = "";
+    }
+  };
+
+  $("resetForumBtn").onclick = () => {
+    if(!session.isAdmin) return;
+    if(!confirm("Reset all forum prompts, student names, posts and replies? This cannot be undone unless you exported a backup.")) return;
+    data = structuredClone(defaults);
+    saveData(); expandedPrompts.clear(); render(); toast("Forum reset.");
+  };
+
+  window.addEventListener("click", e => {
+    if(e.target.classList.contains("modal-backdrop") && e.target.id !== "signInModal"){
+      e.target.classList.add("hidden");
+    }
+  });
+
+  render();
+
+  if(!session.name && !session.isAdmin){
+    $("signInModal").classList.remove("hidden");
+    setTimeout(()=>$("studentNameInput").focus(),50);
+  }
+})();
+</script>
+</body>
+</html>
